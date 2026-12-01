@@ -75,7 +75,16 @@ always_comb begin
 
     endcase
 end
-//ALUB multiplexer
 
+//ALUB multiplexer
+always_comb begin
+    unique case (ALUB)
+        0:
+        assign ALUB = ALUB0;
+        1:
+        assign ALUB = ALUB1;
+
+    endcase
+end
 
 endmodule
