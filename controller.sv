@@ -61,6 +61,8 @@ logic [6:0] funct7;
 assign opcode = instruction[6:0];
 assign funct3 = instruction[14:12];
 assign funct7 = instruction[31:25];
+//assign it to the output func 3
+assign func3 = funct3;
 //The numerical versions of the type words
 localparam RTYPE = 3'b000;
 localparam JTYPE = 3'b001;
@@ -480,23 +482,23 @@ always_ff @(posedge clk or posedge reset) begin
                 phase <=0;
                 LB:  // Load Byte
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b00000000100001001;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 LH:  // Load Halfword
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b00000000100001001;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 LW:  // Load Word
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b00000000100001001;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 LBU:  // Load Byte Unsigned
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b00000000100001001;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 LHU:  // Load Halfword Unsigned
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b00000000100001001;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 SB:  // Store Byte
                 //should not exist
@@ -598,18 +600,20 @@ end
 
 //combinational that determines the instruction type from the instruction
 always_comb begin
-    case(opcode[6:2])
-        :5'b0110011:  // R-type
+    //just assume its R type
+    type = RTYPE;
+    case(opcode[6:0])
+        5'b0110011:  // R-type
             type = RTYPE;
-        :5'b1101111:  // J-type
+        5'b1101111:  // J-type
             type = JTYPE;
-        :5'b0100011:  //S-type
+        5'b0100011:  //S-type
             type = STYPE;
-        :5'b1100111,5'b0000011,5'b0010011:  //I-type
+        5'b1100111,5'b0000011,5'b0010011:  //I-type
             type = ITYPE;
-        :5'b1100011  //B-type
+        5'b1100011:  //B-type
             type = BTYPE;
-        :5'b0110111,5'b0010111:  //U-type
+        5'b0110111,5'b0010111:  //U-type
             type = UTYPE;
 
     endcase
