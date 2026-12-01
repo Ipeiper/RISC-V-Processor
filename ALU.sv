@@ -24,3 +24,58 @@ Overflow
 */
 
 //make the ALUout multiplexer have pasthrough on 0 and the register active on 1
+
+module ALU (
+    input logic clk,
+    //the 0 input to the A multiplexer: RS 1
+    input logic [31:0] ALUA0,
+    //the 1 input to the A multiplexer: Old PC
+    input logic [31:0] ALUA1,
+    //controls which input to the A multiplexer is used
+    input logic [0:0]  ALUsrcA,
+    // the 0 input to the B multiplexer: RS 2
+    input logic [31:0] ALUB0,
+    //the 1 input to the B multiplexer: Immmediate extender
+    input logic [31:0] ALUB1,
+    //controls which input to the B multiplexer is used
+    input logic [0:0]  ALUscrB,
+    //the control signal for the ALU
+    input logic [3:0]  ALUctrl,
+    //controls the enable signal for the alu output multiplexer
+    input logic [0:0]  ALUout,
+    //the selector that decides whether to use the value directly from the ALU or from the ALU OUTput register
+    input logic [0:0]  ALUoutsrc,
+    //Zero Flag, gets asserted when the output is zero
+    output logic [0:0] Zero,
+    //Negative Flag, gets asserted when the output is negative
+    output logic [0:0] Negative,
+    //Carry Flag, gets asserted when we overflow during an unsigned addition
+    output logic [0:0] Carry,
+    //Overflow Flag, gets asserted when we overflow during a signed addition
+    output logic [0:0] Overflow
+);
+
+//The outputs of ALUA and B, assigned in their respective Multiplexers
+logic [31:0] ALUAout;
+logic [31:0] ALUBout;
+
+//Main ALU Unit
+always_ff(@posedge clk) begin
+
+
+end
+
+//ALUA multiplexer
+always_comb begin
+    unique case (ALUA)
+        0:
+        assign ALUA = ALUA0;
+        1:
+        assign ALUA = ALUA1;
+
+    endcase
+end
+//ALUB multiplexer
+
+
+endmodule

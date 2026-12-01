@@ -10,13 +10,13 @@ module controller (
     //It will get pared down into its sub parts based on a number of factors
     input logic [31:0] instruction,
     //The Zero flag from the ALU, used for operations like branch and comparison
-    input logic ALUZero,
+    input logic [0:0] ALUZero,
     // the Negative flag from the ALU, tells us if the output is negative
-    input logic ALUNeg,
+    input logic [0:0] ALUNeg,
     // the Carry flag from the ALU, tells us if the alu overflowed when it did an unsigned operation
-    input logic ALUCarry,
+    input logic [0:0] ALUCarry,
     // the Overflow flag from the ALU, tells us if the alu overflowed when it did a signed operation
-    input logic ALUOver,
+    input logic [0:0] ALUOver,
 
     //Outputs
     //1' controls whether to write current ALU output signal to micro arch register ALUout
