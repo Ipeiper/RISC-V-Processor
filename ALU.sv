@@ -42,9 +42,11 @@ module ALU (
     //the control signal for the ALU
     input logic [3:0]  ALUctrl,
     //controls the enable signal for the alu output multiplexer
-    input logic [0:0]  ALUout,
+    input logic [0:0]  ALUreg,
     //the selector that decides whether to use the value directly from the ALU or from the ALU OUTput register
     input logic [0:0]  ALUoutsrc,
+    //the actaul output of the ALU multiplexer
+    output logic [31:0] output,
     //Zero Flag, gets asserted when the output is zero
     output logic [0:0] Zero,
     //Negative Flag, gets asserted when the output is negative
@@ -59,6 +61,11 @@ module ALU (
 logic [31:0] ALUAout;
 logic [31:0] ALUBout;
 
+//the output of the alu unit, to be sent to the ALU output multiplexer and register
+logic [31:0] ALUout
+//the output from the ALU register
+logic [31:0] ALUregout
+
 //Main ALU Unit
 always_ff(@posedge clk) begin
 
@@ -72,7 +79,6 @@ always_comb begin
         assign ALUA = ALUA0;
         1:
         assign ALUA = ALUA1;
-
     endcase
 end
 
@@ -83,7 +89,25 @@ always_comb begin
         assign ALUB = ALUB0;
         1:
         assign ALUB = ALUB1;
+    endcase
+end
 
+//ALU output register
+
+always_latch begin
+    if (ALUout) begin
+        ALUregout <= ALUout;
+    end
+
+end
+
+//ALU output multiplexer
+always_comb begin
+    unique case (ALUB)
+        0:
+        assign output = ALUregout;
+        1:
+        assign output = ALUout;
     endcase
 end
 
