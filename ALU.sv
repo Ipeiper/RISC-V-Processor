@@ -13,7 +13,7 @@
 0111	SRA
 1000	SLT
 1001	SLTU
-1010    ADD & Clear Last Bit (&~1)
+1010    ADD & Clear Last Bit (&~1)  (Make the clear last bit happen after the main alu, so interpret this code as add and then a seperate if statement after the case)
 */
 /*
 generate the following outputs
@@ -63,13 +63,28 @@ logic [31:0] ALUBout;
 
 //the output of the alu unit, to be sent to the ALU output multiplexer and register
 logic [31:0] ALUout
+// temporary output from the ALU, used internally
+logic [31:0] ALUtempout
 //the output from the ALU register
 logic [31:0] ALUregout
 
 //Main ALU Unit
-always_ff(@posedge clk) begin
-
-
+always_comb begin
+    unique case ()
+    0000:
+    0010:
+    0011:
+    0100:
+    0101:
+    0110:
+    0111:
+    1000:
+    1001:
+    1010: ALUtempout = ALUAout + ALUBout;
+    endcase
+    if (ALUctrl == 1010) begin
+        ALUout = ALUtempout & ~1;
+    end
 end
 
 //ALUA multiplexer
