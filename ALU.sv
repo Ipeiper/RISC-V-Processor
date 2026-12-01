@@ -23,10 +23,10 @@ Carry (1=no borrow)
 Overflow
 */
 
-//make the ALUout multiplexer have pasthrough on 0 and the register active on 1
-
 module ALU (
     input logic clk,
+    //reset logic
+    input logic [0:0] reset,
     //the 0 input to the A multiplexer: RS 1
     input logic [31:0] ALUA0,
     //the 1 input to the A multiplexer: Old PC
@@ -38,7 +38,7 @@ module ALU (
     //the 1 input to the B multiplexer: Immmediate extender
     input logic [31:0] ALUB1,
     //controls which input to the B multiplexer is used
-    input logic [0:0]  ALUscrB,
+    input logic [0:0]  ALUsrcB,
     //the control signal for the ALU
     input logic [3:0]  ALUctrl,
     //controls the enable signal for the alu output multiplexer
@@ -54,7 +54,9 @@ module ALU (
     //Carry Flag, gets asserted when we overflow during an unsigned addition
     output logic [0:0] Carry,
     //Overflow Flag, gets asserted when we overflow during a signed addition
-    output logic [0:0] Overflow
+    output logic [0:0] Overflow,
+    //defines exception as an output so It can be refrenced in top
+    output logic [0:0] Exception
 );
 
 //The outputs of ALUA and B, assigned in their respective Multiplexers
@@ -62,55 +64,99 @@ logic [31:0] ALUAout;
 logic [31:0] ALUBout;
 
 //the output of the alu unit, to be sent to the ALU output multiplexer and register
-logic [31:0] ALUout
+logic [31:0] ALUout;
 // temporary output from the ALU, used internally
-logic [31:0] ALUtempout
+logic [31:0] ALUtempout;
 //the output from the ALU register
-logic [31:0] ALUregout
+logic [31:0] ALUregout;
+
+//defines exception for when we get an illegal control code, throws it high
+logic [0:0] exception;
+assign Exception = exception;
 
 //Main ALU Unit
 always_comb begin
-    unique case ()
-    0000:
-    0010:
-    0011:
-    0100:
-    0101:
-    0110:
-    0111:
-    1000:
-    1001:
-    1010: ALUtempout = ALUAout + ALUBout;
+    //Default sets so that it doesnt infer stuff its not suposed to
+    ALUtempout = 32'd0;
+    Overflow = 1'b0;
+    Carry = 1'b0;
+    exception = 1'b0;
+    unique case (ALUctrl)
+    4'b0000, 4'b1010: // Add
+        ALUtempout = ALUAout + ALUBout;
+        // sets overflow high when overflow happens during signed operations
+        Overflow = (ALUAout[31] != ALUBout[31]) && (ALUtempout[31] != ALUAout[31]);
+        // tells whether a barrow happened in an unsigned addition.
+        Carry = (ALUAout >= ALUBout);
+    4'b0001: // Subtract
+        ALUtempout = ALUAout - ALUBout;
+        // sets overflow high when overflow happens during signed operations
+        Overflow = (ALUAout[31] != ALUBout[31]) && (ALUtempout[31] != ALUAout[31]);
+        // tells whether a barrow happened in an unsigned subtraction.
+        Carry = (ALUAout >= ALUBout);
+    4'b0010: // And
+        ALUtempout = ALUAout & ALUBout;
+    4'b0011: // Or
+        ALUtempout = ALUAout | ALUBout;
+    4'b0100: // XOR
+        ALUtempout = ALUAout ^ ALUBout;
+    4'b0101: // SLL
+        ALUtempout = ALUAout << ALUBout[4:0];
+    4'b0110: // SRL
+        ALUtempout = ALUAout >> ALUBout[4:0];
+    4'b0111: // SRA
+        ALUtempout = $signed(ALUAout) >>> ALUBout[4:0];
+    4'b1000: // SLT
+        ALUtempout = ($signed(ALUAout) < $signed(ALUBout)) ? 32'd1 : 32'd0;
+    4'b1001: // SLTU
+        ALUtempout = (ALUAout < ALUBout) ? 32'd1 : 32'd0;
+    default: // means there is an error and therefore throws exception high
+        ALUtempout = 32'b0;
+        exception = 1'b1;
     endcase
-    if (ALUctrl == 1010) begin
-        ALUout = ALUtempout & ~1;
+end
+//Assign The Flags
+assign Zero     = (ALUout == 32'd0);
+assign Negative = ALUout[31];
+
+//runs the clearing of the last bit
+always_comb begin
+    if (ALUctrl == 4'b1010) begin
+        ALUout = {ALUtempout[31:1],1'b0};
+    end
+    else begin
+        ALUout = ALUtempout;
     end
 end
 
 //ALUA multiplexer
 always_comb begin
-    unique case (ALUA)
-        0:
-        assign ALUA = ALUA0;
-        1:
-        assign ALUA = ALUA1;
+    ALUAout = 32'd0;
+    unique case (ALUsrcA)
+        1'b0:
+        ALUAout = ALUA0;
+        1'b1:
+        ALUAout = ALUA1;
     endcase
 end
 
 //ALUB multiplexer
 always_comb begin
-    unique case (ALUB)
-        0:
-        assign ALUB = ALUB0;
-        1:
-        assign ALUB = ALUB1;
+    ALUBout = 32'd0;
+    unique case (ALUsrcB)
+        1'b0:
+        ALUBout = ALUB0;
+        1'b1:
+        ALUBout = ALUB1;
     endcase
 end
 
 //ALU output register
-
-always_latch begin
-    if (ALUout) begin
+always_ff @(posedge clk) begin
+    if (reset) begin
+        ALUregout <= 32'b0;
+    end
+    else if (ALUreg) begin
         ALUregout <= ALUout;
     end
 
@@ -118,11 +164,12 @@ end
 
 //ALU output multiplexer
 always_comb begin
-    unique case (ALUB)
-        0:
-        assign output = ALUregout;
-        1:
-        assign output = ALUout;
+    output = 32'd0;
+    unique case (ALUoutsrc)
+        1'b0:
+        output = ALUregout;
+        1'b1:
+        output = ALUout;
     endcase
 end
 
