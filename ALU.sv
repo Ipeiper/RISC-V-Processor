@@ -13,6 +13,7 @@
 0111	SRA
 1000	SLT
 1001	SLTU
+1010    ADD & Clear Last Bit (&~1)
 */
 /*
 generate the following outputs
