@@ -260,7 +260,11 @@ always_ff @(posedge clk or posedge reset) begin
                  {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}= 18'b100100000000000000;
                 phase <=4;
                 ILLEGAL:  // an illegal state that shouldnt exist and only arrises from improperly decoded instrucitons
-                 exception = 1'b1;
+                exception = 1'b1;
+                phase <=0;
+                default:
+                exception = 1'b1;
+                phase <=0;
                 
             endcase
         3:  // the fourth phase. memory access the dmem
@@ -434,8 +438,12 @@ always_ff @(posedge clk or posedge reset) begin
                 AND:  // And
                 //should not exist
                 phase <=4;
-                ILLEGAL:  // Load Upper Immmediate
-                 exception = 1'b1;
+                ILLEGAL:  //Illegal opperation
+                exception = 1'b1;
+                phase <=0;
+                default:
+                exception = 1'b1;
+                phase <=0;
                 
             endcase
         4:  // the fifth phase. this is where we write the data back to the register
@@ -574,9 +582,14 @@ always_ff @(posedge clk or posedge reset) begin
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
                  {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}= 18'b000000001000000000;
                 phase <=0;
-                ILLEGAL:  // Load Upper Immmediate
-                 exception = 1'b1;
-                
+                ILLEGAL:  //Illegal opperation
+                exception = 1'b1;
+                phase <=0;
+                default:
+                exception = 1'b1;
+                phase <=0;
+        default:
+            phase <= 0;        
             endcase
 
     endcase
