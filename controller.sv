@@ -100,6 +100,7 @@ always_ff @(posedge clk or posedge reset) begin
     if (reset) begin
         phase <= 3'b0;
     end
+    else begin
     unique case (phase)
         0:  // the very first phase. this is where we fetch the instruction. therefore, we have no clue what the instruction is and cannot use it
             //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=1,rdsrc=00
@@ -373,15 +374,15 @@ always_ff @(posedge clk or posedge reset) begin
                 phase <= 4;
                 SB:  // Store Byte
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010000000000;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100000000;
                 phase <= 0;
                 SH:  // Store Halfword
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010000000000;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100000000;
                 phase <= 0;
                 SW:  // Store Word
                 //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010000000000;
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100000000;
                 phase <= 0;
                 ADDI:  // Add Immediate
                 //should not exist
@@ -596,6 +597,7 @@ always_ff @(posedge clk or posedge reset) begin
             endcase
 
     endcase
+    end
 end
 
 //combinational that determines the instruction type from the instruction
@@ -603,17 +605,17 @@ always_comb begin
     //just assume its R type
     type = RTYPE;
     case(opcode[6:0])
-        5'b0110011:  // R-type
+        7'b0110011:  // R-type
             type = RTYPE;
-        5'b1101111:  // J-type
+        7'b1101111:  // J-type
             type = JTYPE;
-        5'b0100011:  //S-type
+        7'b0100011:  //S-type
             type = STYPE;
-        5'b1100111,5'b0000011,5'b0010011:  //I-type
+        7'b1100111,7'b0000011,7'b0010011:  //I-type
             type = ITYPE;
-        5'b1100011:  //B-type
+        7'b1100011:  //B-type
             type = BTYPE;
-        5'b0110111,5'b0010111:  //U-type
+        7'b0110111,7'b0010111:  //U-type
             type = UTYPE;
 
     endcase
