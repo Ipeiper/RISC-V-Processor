@@ -4,6 +4,7 @@
 `include "immext.sv"
 `include "register.sv"
 `include "pc_unit.sv"
+`include "IR.sv"
 //Main code document where everything comes together
 
 
@@ -15,12 +16,17 @@ module top (
     output logic RGB_G, 
     output logic RGB_B
 );
+    logic reset = 1'b1;
+
+    always_ff @(posedge clk) begin
+        reset <= 1'b0;
+    end
     pc_unit u0 (
         .clk            (clk), 
         .reset          (reset), 
-        .wren           (wren), 
+        .PCwren         (PCwren), 
         .pc_sel         (pc_sel), 
-        .alu_target     (alu_target),
+        .alu_target     (alu_result),
         .pc             (pc),
         .pc_plus_4      (pc_plus_4)
     );
@@ -30,18 +36,18 @@ module top (
         .r_wren         (r_wren),
         .rdsrc          (rdsrc),
         .instruction    (instruction),
-        .pc_plus_4      (pc_plus_4)
+        .pc_plus_4      (pc_plus_4),
         .dout           (dout),
         .alu_result     (alu_result),
-        .imm_etx        (imm_etx),
+        .imm_ext        (imm_ext),
         .rs1v           (rs1v),
         .rs2v           (rs2v)
-    )
+    );
     immext u2 (
         .inst           (instruction),
         .imm_src        (imm_src),
         .imm_ext        (imm_ext)
-    )
+    );
     ALU u3 (
         .clk            (clk), 
         .reset          (reset),
@@ -54,13 +60,13 @@ module top (
         .ALUctrl        (ALUctrl),
         .ALUreg         (ALUreg),
         .ALUoutsrc      (ALUoutsrc),
-        .output         (output),
+        .output         (alu_result),
         .Zero           (Zero),
         .Negative       (Negative),
         .Carry          (Carry),
         .Overflow       (Overflow),
         .Exception      (Exception)
-    )
+    );
     controller u4 (
         .clk            (clk), 
         .reset          (reset),
@@ -69,20 +75,39 @@ module top (
         .ALUNeg         (Negative),
         .ALUCarry       (Carry),
         .ALUOver        (Overflow),
-        
-    )
+        .ALUout         (ALUreg),
+        .ALUctrl        (ALUctrl),
+        .ALUsel         (ALUoutsrc),
+        .regwren        (regwren),
+        .DMEMwren       (DMEMwren),
+        .immextctrl     (imm_src),
+        .PCsrc          (pc_sel),
+        .PCwren         (PCwren),
+        .IRctrl         (IRctrl),
+        .ALUSrcA        (ALUSrcA),
+        .ALUSrcB        (ALUSrcB),
+        .rdsrc          (rdsrc),
+        .funct3         (funct3)
+    );
+    IR u5 (
+        .clk            (clk), 
+        .reset          (reset), 
+        .IRctrl         (IRctrl),
+        .inst_next      (fetched_instruction),
+        .instruction    (instruction)
+    );
     memory #(
         .IMEM_INIT_FILE_PREFIX  ("rv32i_test")
-    ) u_ (
+    ) u6 (
         .clk            (clk), 
         .funct3         (funct3), 
-        .dmem_wren      (dmem_wren), 
-        .dmem_address   (dmem_address), 
-        .dmem_data_in   (dmem_data_in), 
-        .imem_address   (imem_address), 
-        .imem_data_out  (imem_data_out), 
-        .dmem_data_out  (dmem_data_out), 
-        .reset          (reset), 
+        .dmem_wren      (DMEMwren), 
+        .dmem_address   (output), 
+        .dmem_data_in   (rs2v), 
+        .imem_address   (pc), 
+        .imem_data_out  (fetched_instruction), 
+        .dmem_data_out  (dout), 
+        .reset          (), 
         .led            (led), 
         .red            (red), 
         .green          (green), 

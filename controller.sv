@@ -47,7 +47,7 @@ module controller (
     //controls the write register destination multiplexer 
     output logic [1:0] rdsrc,
     //outputs field func 3 from the instruction for use in the DMEM
-    output logic [2:0] func3,
+    output logic [2:0] funct3,
 
     //Exception signal
     output logic [0:0] Exception
@@ -55,14 +55,11 @@ module controller (
 
 //pulls the opcode out of the instruciton
 logic [6:0] opcode;
-logic [2:0] funct3;
 logic [6:0] funct7;
 
 assign opcode = instruction[6:0];
 assign funct3 = instruction[14:12];
 assign funct7 = instruction[31:25];
-//assign it to the output func 3
-assign func3 = funct3;
 //The numerical versions of the type words
 localparam RTYPE = 3'b000;
 localparam JTYPE = 3'b001;

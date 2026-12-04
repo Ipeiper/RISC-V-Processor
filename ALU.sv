@@ -46,7 +46,7 @@ module ALU (
     //the selector that decides whether to use the value directly from the ALU or from the ALU OUTput register
     input logic [0:0]  ALUoutsrc,
     //the actual output of the ALU multiplexer
-    output logic [31:0] output,
+    output logic [31:0] alu_result,
     //Zero Flag, gets asserted when the output is zero
     output logic [0:0] Zero,
     //Negative Flag, gets asserted when the output is negative
@@ -164,12 +164,12 @@ end
 
 //ALU output multiplexer
 always_comb begin
-    output = 32'd0;
+    alu_result = 32'd0;
     unique case (ALUoutsrc)
         1'b0:
-        output = ALUregout;
+        alu_result = ALUregout;
         1'b1:
-        output = ALUout;
+        alu_result = ALUout;
     endcase
 end
 

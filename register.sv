@@ -9,8 +9,7 @@ module register (
     input  logic [31:0] pc_plus_4, // from pc_unit module
     input  logic [31:0] dout, // from the memory module
     input  logic [31:0] alu_result, // from the ALU module
-    input  logic [31:0] imm_etx, // from imm_etx module
-    input  logic [1:0]  rdsrc, // signal from controller module
+    input  logic [31:0] imm_ext, // from imm_ext module
 
     output logic [31:0] rs1v, // the value stored inside register rs1
     output logic [31:0] rs2v // the value stored inside register rs2
@@ -36,7 +35,7 @@ module register (
             2'd0: rdv = alu_result;
             2'd1: rdv = dout;
             2'd2: rdv = pc_plus_4;
-            2'd3: rdv = imm_etx;
+            2'd3: rdv = imm_ext;
         endcase
     end
 
