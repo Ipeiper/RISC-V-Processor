@@ -45,7 +45,7 @@ module ALU (
     input logic [0:0]  ALUreg,
     //the selector that decides whether to use the value directly from the ALU or from the ALU OUTput register
     input logic [0:0]  ALUoutsrc,
-    //the actaul output of the ALU multiplexer
+    //the actual output of the ALU multiplexer
     output logic [31:0] output,
     //Zero Flag, gets asserted when the output is zero
     output logic [0:0] Zero,
