@@ -101,8 +101,8 @@ always_ff @(posedge clk or posedge reset) begin
     unique case (phase)
         0:  // the very first phase. this is where we fetch the instruction. therefore, we have no clue what the instruction is and cannot use it
             begin
-            //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=1,rdsrc=00
-              {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000001100;
+            //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=1,rdsrc=00
+              {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000100;
             phase <= 1;
         end
         1: // the second phase. this is where we let the instruction flow into the register and the fsm to decode the instruction
@@ -118,14 +118,14 @@ always_ff @(posedge clk or posedge reset) begin
             unique case (curinst)
                 LUI:  // Load Upper Immmediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=1,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=100,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=11
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000001001010000011;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=1,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=100,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=11
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000001001010001011;
                 phase <= 0; //we are accessing the memory write in this step
                 end
                 AUIPC:  // Add Upper Immediate to PC
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=1,ALUsrcA=1,ALUsrcB=1,regwren=1,DMEMwren=0,immextctrl=100,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000001111010000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=1,ALUsrcA=1,ALUsrcB=1,regwren=1,DMEMwren=0,immextctrl=100,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000001111010001000;
                 phase <= 0;
                 end
                 JAL:  // Jump And Link
@@ -384,8 +384,8 @@ always_ff @(posedge clk or posedge reset) begin
                     phase<=0;
                 end
                 else begin
-                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000001000;
                     phase<=0;
                 end
                 end
@@ -397,8 +397,8 @@ always_ff @(posedge clk or posedge reset) begin
                     phase<=0;
                 end
                 else begin
-                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000001000;
                     phase<=0;
                 end
                 end
@@ -410,8 +410,8 @@ always_ff @(posedge clk or posedge reset) begin
                     phase<=0;
                 end
                 else begin
-                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000001000;
                     phase<=0;
                 end
                 end
@@ -423,8 +423,8 @@ always_ff @(posedge clk or posedge reset) begin
                     phase<=0;
                 end
                 else begin
-                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000001000;
                     phase<=0;
                 end
                 end
@@ -436,8 +436,8 @@ always_ff @(posedge clk or posedge reset) begin
                     phase<=0;
                 end
                 else begin
-                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000001000;
                     phase<=0;
                 end
                 end
@@ -449,8 +449,8 @@ always_ff @(posedge clk or posedge reset) begin
                     phase<=0;
                 end
                 else begin
-                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+                    //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                     {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000001000;
                     phase<=0;
                 end
                 end
@@ -486,20 +486,20 @@ always_ff @(posedge clk or posedge reset) begin
                 end
                 SB:  // Store Byte
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100001000;
                 phase <= 0;
                 end
                 SH:  // Store Halfword
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100001000;
                 phase <= 0;
                 end
                 SW:  // Store Word
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=0,DMEMwren=1,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000010100001000;
                 phase <= 0;
                 end
                 ADDI:  // Add Immediate
@@ -665,32 +665,32 @@ always_ff @(posedge clk or posedge reset) begin
                 end
                 LB:  // Load Byte
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=01
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
                  {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 end
                 LH:  // Load Halfword
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000001;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 end
                 LW:  // Load Word
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000001;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 end
                 LBU:  // Load Byte Unsigned
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000001;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 end
                 LHU:  // Load Halfword Unsigned
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=01
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000001;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=01
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001001;
                 phase <=0;
                 end
                 SB:  // Store Byte
@@ -710,116 +710,116 @@ always_ff @(posedge clk or posedge reset) begin
                 end
                 ADDI:  // Add Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SLTI:  // Set Less Than Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SLTIU:  // Set Less Than Immediate Unsigned
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 XORI:  // Exclusive Or Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 ORI:  // Or Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 ANDI:  // And Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SLLI:  // Shift Left Logical Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SRLI:  // Shift Right Logical Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SRAI:  // Shift Right Arithmetic Immediate
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 ADD:  // Add
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SUB:  // Subtract
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SLL:  // Shift Left Logical
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SLT:  // Set Less Than
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SLTU:  // Set Less Than Unsigned
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 XOR:  // Exclusive Or
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SRL:  // Shift Right Logical
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 SRA:  // Shift Right Arithmetic
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 OR:  // Or
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 AND:  // And
                     begin
-                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000000000;
+                //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=1,IRctrl=0,rdsrc=00
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000001000001000;
                 phase <=0;
                 end
                 ILLEGAL:  //Illegal opperation
