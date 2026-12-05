@@ -3,8 +3,8 @@
 module register (
     input  logic        clk,
     input  logic        reset,
-    input  logic        r_wren, // signal from controller module
-    input  logic        rdsrc, // signal from controller module
+    input  logic        regwren, // signal from controller module
+    input  logic [1:0]  rdsrc, // signal from controller module
     input  logic [31:0] instruction, // from the memory module
     input  logic [31:0] pc_plus_4, // from pc_unit module
     input  logic [31:0] dout, // from the memory module
