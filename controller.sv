@@ -32,7 +32,7 @@ module controller (
     //1' write enable for the dmem file
     output logic [0:0] DMEMwren,
     //control signal for the immediate control
-    // [Insert format here when we design it]
+    //000 is I type, 001 is S type, 010 is J type, 011 is B type ,100 is U type
     output logic [2:0] immextctrl,
     //selector for where to source the input of PC from
     output logic [0:0] PCsrc,
