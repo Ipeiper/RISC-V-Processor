@@ -85,7 +85,7 @@ always_comb begin
     4'b0000, 4'b1010: begin // Add
         ALUtempout = ALUAout + ALUBout;
         // sets overflow high when overflow happens during signed operations
-        Overflow = (ALUAout[31] != ALUBout[31]) && (ALUtempout[31] != ALUAout[31]);
+        Overflow = (ALUAout[31] == ALUBout[31]) && (ALUtempout[31] != ALUAout[31]);
         // tells whether a barrow happened in an unsigned addition.
         Carry = (ALUAout >= ALUBout);
     end

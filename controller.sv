@@ -96,6 +96,7 @@ logic [2:0]phase = 3'b0;
 always_ff @(posedge clk or posedge reset) begin
     if (reset) begin
         phase <= 3'b0;
+        {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
     end
     else begin
     unique case (phase)
