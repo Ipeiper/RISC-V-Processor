@@ -48,7 +48,7 @@ module register (
             end
         end
         // Update the value of register rd to the rdv if rd isn't x0
-        else if (r_wren && (rd != 5'd0)) begin
+        else if (regwren && (rd != 5'd0)) begin
             regs[rd] <= rdv;
         end
     end

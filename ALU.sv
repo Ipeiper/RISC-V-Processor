@@ -82,18 +82,20 @@ always_comb begin
     Carry = 1'b0;
     exception = 1'b0;
     unique case (ALUctrl)
-    4'b0000, 4'b1010: // Add
+    4'b0000, 4'b1010: begin // Add
         ALUtempout = ALUAout + ALUBout;
         // sets overflow high when overflow happens during signed operations
         Overflow = (ALUAout[31] != ALUBout[31]) && (ALUtempout[31] != ALUAout[31]);
         // tells whether a barrow happened in an unsigned addition.
         Carry = (ALUAout >= ALUBout);
-    4'b0001: // Subtract
+    end
+    4'b0001: begin // Subtract
         ALUtempout = ALUAout - ALUBout;
         // sets overflow high when overflow happens during signed operations
         Overflow = (ALUAout[31] != ALUBout[31]) && (ALUtempout[31] != ALUAout[31]);
         // tells whether a barrow happened in an unsigned subtraction.
         Carry = (ALUAout >= ALUBout);
+    end
     4'b0010: // And
         ALUtempout = ALUAout & ALUBout;
     4'b0011: // Or
@@ -110,9 +112,10 @@ always_comb begin
         ALUtempout = ($signed(ALUAout) < $signed(ALUBout)) ? 32'd1 : 32'd0;
     4'b1001: // SLTU
         ALUtempout = (ALUAout < ALUBout) ? 32'd1 : 32'd0;
-    default: // means there is an error and therefore throws exception high
+    default: begin // means there is an error and therefore throws exception high
         ALUtempout = 32'b0;
         exception = 1'b1;
+    end
     endcase
 end
 //Assign The Flags

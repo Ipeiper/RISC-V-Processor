@@ -18,7 +18,9 @@ module top (
     logic PCwren;
     logic pc_sel;
     logic [31:0] alu_result;
+    // logic [31:0] alu_result = 31'd0;
     logic [31:0] pc;
+    // logic [31:0] pc = 31'h1000;
     logic [31:0] pc_plus_4;
     logic regwren;
     logic [1:0] rdsrc;
@@ -27,9 +29,10 @@ module top (
     logic [31:0] imm_ext;
     logic [31:0] rs1v;
     logic [31:0] rs2v;
+    // logic [31:0] rs2v = 31'd0;
     logic [2:0] imm_src;
-    logic ALUSrcA;
-    logic ALUSrcB;
+    logic ALUsrcA;
+    logic ALUsrcB;
     logic [3:0] ALUctrl;
     logic ALUreg;
     logic ALUoutsrc;
@@ -40,7 +43,9 @@ module top (
     logic ALUException;
     logic IRctrl;
     logic DMEMwren;
+    // logic DMEMwren = 1'b0;
     logic [2:0] funct3;
+    // logic [2:0] funct3 = 3'b010;
     logic ConException;
     logic [31:0] fetched_instruction;
     logic led;
@@ -84,10 +89,10 @@ module top (
         .reset          (reset),
         .ALUA0          (rs1v),
         .ALUA1          (pc),
-        .ALUsrcA        (ALUSrcA),
+        .ALUsrcA        (ALUsrcA),
         .ALUB0          (rs2v),
         .ALUB1          (imm_ext),
-        .ALUSrcB        (ALUSrcB),
+        .ALUsrcB        (ALUsrcB),
         .ALUctrl        (ALUctrl),
         .ALUreg         (ALUreg),
         .ALUoutsrc      (ALUoutsrc),
@@ -115,8 +120,8 @@ module top (
         .PCsrc          (pc_sel),
         .PCwren         (PCwren),
         .IRctrl         (IRctrl),
-        .ALUSrcA        (ALUSrcA),
-        .ALUSrcB        (ALUSrcB),
+        .ALUsrcA        (ALUsrcA),
+        .ALUsrcB        (ALUsrcB),
         .rdsrc          (rdsrc),
         .funct3         (funct3),
         .Exception      (ConException)
