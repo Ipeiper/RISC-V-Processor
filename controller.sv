@@ -68,7 +68,7 @@ localparam ITYPE = 3'b011;
 localparam BTYPE = 3'b100;
 localparam UTYPE = 3'b101;
 //variable defining instruction type
-logic [2:0]type;
+logic [2:0] inst_type;
 //new type to define the current instruction
 typedef enum logic [5:0] {
     LUI, AUIPC, JAL, JALR,
@@ -600,20 +600,20 @@ end
 //combinational that determines the instruction type from the instruction
 always_comb begin
     //just assume its R type
-    type = RTYPE;
+    inst_type = RTYPE;
     case(opcode[6:0])
         7'b0110011:  // R-type
-            type = RTYPE;
+            inst_type = RTYPE;
         7'b1101111:  // J-type
-            type = JTYPE;
+            inst_type = JTYPE;
         7'b0100011:  //S-type
-            type = STYPE;
+            inst_type = STYPE;
         7'b1100111,7'b0000011,7'b0010011:  //I-type
-            type = ITYPE;
+            inst_type = ITYPE;
         7'b1100011:  //B-type
-            type = BTYPE;
+            inst_type = BTYPE;
         7'b0110111,7'b0010111:  //U-type
-            type = UTYPE;
+            inst_type = UTYPE;
 
     endcase
     
