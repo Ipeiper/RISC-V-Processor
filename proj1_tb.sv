@@ -16,8 +16,8 @@ module proj1_tb;
     );
 
     initial begin
-        $dumpfile("P1.vcd");
-        $dumpvars(0, P1_tb);
+        $dumpfile("proj1.vcd");
+        $dumpvars(0, proj1_tb);
         #100000
         $finish;
     end
