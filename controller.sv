@@ -97,13 +97,21 @@ always_ff @(posedge clk or posedge reset) begin
     if (reset) begin
         phase <= 3'b0;
         {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+        exception <= 0;
     end
     else begin
     unique case (phase)
         0:  // the very first phase. this is where we fetch the instruction. therefore, we have no clue what the instruction is and cannot use it
             begin
+            //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=00
+              {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000000;
+            phase <= 5;
+        end
+        5:  // fetch wait phase: imem has now sampled the new PC, so its output will be valid next cycle
+            begin
+            //sets IRctrl=1, everything else 0
             //sets ALUout=0,ALUctrl=0000,ALUsel=0,ALUsrcA=0,ALUsrcB=0,regwren=0,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=1,rdsrc=00
-              {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000100;
+            {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b000000000000000100;
             phase <= 1;
         end
         1: // the second phase. this is where we let the instruction flow into the register and the fsm to decode the instruction
@@ -137,8 +145,8 @@ always_ff @(posedge clk or posedge reset) begin
                 end
                 JALR:  // Jump And Link Register
                     begin
-                //sets ALUout=1,ALUctrl=1010,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=1,DMEMwren=0,immextctrl=010,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=10
-                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b110100011001000010;
+                //sets ALUout=1,ALUctrl=1010,ALUsel=0,ALUsrcA=0,ALUsrcB=1,regwren=1,DMEMwren=0,immextctrl=000,PCsrc=0,PCwren=0,IRctrl=0,rdsrc=10
+                 {ALUout,ALUctrl,ALUsel,ALUsrcA,ALUsrcB,regwren,DMEMwren,immextctrl,PCsrc,PCwren,IRctrl,rdsrc}<= 18'b110100011000000010;
                 phase <= 3;
                 end
                 BEQ:  // Branch Equal
