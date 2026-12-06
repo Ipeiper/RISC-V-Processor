@@ -5,9 +5,9 @@ module proj1_tb;
 
     logic clk = 0;
     logic LED, RGB_R, RGB_G, RGB_B;
-    // wire [31:0] x1 = u0.u1.regs[1];
-    // wire [31:0] x2 = u0.u1.regs[2];
-    // wire [31:0] x3 = u0.u1.regs[3];
+    wire [31:0] x1 = u0.u1.regs[1];
+    wire [31:0] x2 = u0.u1.regs[2];
+    wire [31:0] x3 = u0.u1.regs[3];
 
 
     top u0 (
